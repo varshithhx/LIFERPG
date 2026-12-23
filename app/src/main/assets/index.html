@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LIFE RPG</title>
+    <style>
+        *{box-sizing:border-box}
+        body{
+         margin:0;padding:20px;
+         background:#090d16;color:#f3f4f6;
+         font-family:Arial,sans-serif;
+        }
+        header{text-align:center;margin:15px 0 25px}
+        h1{color:#e5bd68;letter-spacing:3px}
+        .subtitle{color:#9299aa;font-size:12px;letter-spacing:2px}
+        .card{
+         background:#151d2c;border:1px solid #29364b;
+         border-radius:15px;padding:18px;margin-bottom:17px
+        }
+        .label{color:#9ca8bc;font-size:12px}
+        .level{font-size:30px;color:#e5bd68;margin:8px 0}
+        .progress{height:10px;background:#29364b;border-radius:10px;overflow:hidden;margin:12px 0}
+        #bar{height:100%;width:0%;background:#e5bd68}
+        .quest{display:flex;align-items:center;gap:12px;border-bottom:1px solid #29364b;padding:14px 0}
+        .quest:last-child{border:0}
+        .quest input{width:20px;height:20px;accent-color:#e5bd68}
+        .quest span{flex:1}
+        .quest small{display:block;color:#9ca8bc;margin-top:5px}
+        .stats{display:flex;justify-content:space-between;gap:10px}
+        .stat{text-align:center;flex:1}
+        .stat strong{display:block;color:#e5bd68;font-size:21px;margin-top:8px}
+        footer{text-align:center;color:#778197;font-size:11px;padding:15px}
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>LIFE RPG</h1>
+    <div class="subtitle">THE RISE OF THE STRATEGIST</div>
+</header>
+
+<section class="card">
+    <div class="label">PLAYER 001 · CHARACTER PROFILE</div>
+    <h2>⚔️ THE STRATEGIST</h2>
+    <div class="label">CLASS: STRATEGIST | DIFFICULTY: HARDCORE</div>
+    <div class="level" id="level">LEVEL 1</div>
+    <div><span id="xp">0</span> XP</div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="label" id="next">300 XP needed for Level 2</div>
+</section>
+
+<section class="card">
+    <div class="label">CHARACTER ATTRIBUTES</div>
+    <div class="stats">
+        <div class="stat">💪 <strong>STR</strong>
+            <small>Strength</small>
+            <strong id="strValue">10</strong>
+        </div>
+
+        <div class="stat">🧠 <strong>INT</strong>
+            <small>Intelligence</small>
+            <strong id="intValue">10</strong>
+        </div>
+
+        <div class="stat">🔥 <strong>DIS</strong>
+            <small>Discipline</small>
+            <strong id="disValue">10</strong>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <div class="label">DAILY QUESTS</div>
+    <h2>Today's Missions</h2>
+
+    <div class="quest">
+        <input type="checkbox" data-xp="30">
+        <span>Physical Training<small>Exercise 30 minutes · +30 XP</small></span>
+    </div>
+    <div class="quest">
+        <input type="checkbox" data-xp="20">
+        <span>Knowledge Builder<small>Learn 30 minutes · +20 XP</small></span>
+    </div>
+    <div class="quest">
+        <input type="checkbox" data-xp="20">
+        <span>Deep Focus<small>Focus for 25 minutes · +20 XP</small></span>
+    </div>
+    <div class="quest">
+        <input type="checkbox" data-xp="15">
+        <span>Recovery<small>Rest and hydrate · +15 XP</small></span>
+    </div>
+    <div class="quest">
+        <input type="checkbox" data-xp="10">
+        <span>Courage Challenge<small>Do one difficult thing · +10 XP</small></span>
+    </div>
+    <div class="quest">
+        <input type="checkbox" data-xp="5">
+        <span>Daily Reflection<small>Write your thoughts · +5 XP</small></span>
+    </div>
+</section>
+
+<section class="card">
+    <div class="label">WEEKLY BOSS BATTLE</div>
+    <h2>🐉 THE IRON SLUGGARD</h2>
+    <p class="label">Complete five training sessions this week.</p>
+
+    <div id="bossProgress">0 / 5 TRAINING SESSIONS</div>
+
+    <div class="progress">
+        <div id="bossBar"
+             style="height:100%;width:0%;background:#e5bd68">
+        </div>
+    </div>
+
+    <div class="quest">
+        <input type="checkbox" class="bossQuest">
+        <span>Training Session 1<small>+20 XP</small></span>
+    </div>
+    <div class="quest">
+        <input type="checkbox" class="bossQuest">
+        <span>Training Session 2<small>+20 XP</small></span>
+    </div>
+    <div class="quest">
+        <input type="checkbox" class="bossQuest">
+        <span>Training Session 3<small>+20 XP</small></span>
+    </div>
+    <div class="quest">
+        <input type="checkbox" class="bossQuest">
+        <span>Training Session 4<small>+20 XP</small></span>
+    </div>
+    <div class="quest">
+        <input type="checkbox" class="bossQuest">
+        <span>Training Session 5<small>+20 XP</small></span>
+    </div>
+
+    <h3 id="bossReward" style="color:#e5bd68">REWARD: +150 XP</h3>
+</section>
+
+<section class="card">
+    <div class="label">CHARACTER DEVELOPMENT</div>
+    <h2>🌳 STRATEGIST SKILL TREE</h2>
+    <p class="label">
+        Build your abilities. Unlock your potential.
+    </p>
+
+    <div class="quest">
+    <span>💪 Physical Power
+      <small>Strength and endurance</small>
+    </span>
+        <strong id="physicalStatus">LOCKED</strong>
+    </div>
+
+    <div class="quest">
+    <span>🧠 Intelligence
+      <small>Knowledge and learning</small>
+    </span>
+        <strong id="intelligenceStatus">LOCKED</strong>
+    </div>
+
+    <div class="quest">
+    <span>🔥 Discipline
+      <small>Consistency and habits</small>
+    </span>
+        <strong id="disciplineStatus">LOCKED</strong>
+    </div>
+
+    <div class="quest">
+    <span>🎯 Focus
+      <small>Concentration and execution</small>
+    </span>
+        <strong id="focusStatus">LOCKED</strong>
+    </div>
+
+    <div class="quest">
+    <span>🛡️ Mental Resilience
+      <small>Courage and recovery</small>
+    </span>
+        <strong id="resilienceStatus">LOCKED</strong>
+    </div>
+</section>
+
+<section class="card">
+    <div class="label">REWARDS & MILESTONES</div>
+    <h2>🏆 ACHIEVEMENTS</h2>
+    <p class="label">Prove your progress. Earn your titles.</p>
+
+    <div class="quest">
+    <span>🌱 First Steps
+      <small>Complete one daily quest</small>
+    </span>
+        <strong id="ach1">LOCKED</strong>
+    </div>
+
+    <div class="quest">
+    <span>⚔️ Training Warrior
+      <small>Complete five boss sessions</small>
+    </span>
+        <strong id="ach2">LOCKED</strong>
+    </div>
+
+    <div class="quest">
+    <span>📚 Knowledge Seeker
+      <small>Reach 150 XP</small>
+    </span>
+        <strong id="ach3">LOCKED</strong>
+    </div>
+
+    <div class="quest">
+    <span>👑 Rising Strategist
+      <small>Reach 300 XP</small>
+    </span>
+        <strong id="ach4">LOCKED</strong>
+    </div>
+
+    <div class="quest">
+    <span>🔥 Unstoppable
+      <small>Reach 500 XP</small>
+    </span>
+        <strong id="ach5">LOCKED</strong>
+    </div>
+</section>
+
+<section class="card">
+    <div class="label">PERSONAL RECORDS</div>
+    <h2>📖 STRATEGIST JOURNAL</h2>
+    <p class="label">Reflect. Learn. Improve.</p>
+
+    <textarea id="journal"
+              placeholder="Write your thoughts, achievements and lessons..."
+              rows="6"
+              style="width:100%;box-sizing:border-box;background:#111827;color:white;border:1px solid #555;padding:12px;border-radius:8px;">
+  </textarea>
+
+    <button onclick="saveJournal()">
+        SAVE JOURNAL
+    </button>
+
+    <p id="journalStatus" class="label"></p>
+</section>
+
+<footer>YOUR LIFE. YOUR QUEST. YOUR RULES.</footer>
+
+<script>
+    const boxes=[...document.querySelectorAll('input[type="checkbox"]:not(.bossQuest)')];
+    let xp=Number(localStorage.getItem('lifeRpgXP')||0);
+    let completed=JSON.parse(localStorage.getItem('lifeRpgQuests')||'[]');
+    // DAILY QUEST RESET SYSTEM
+
+    const today = new Date().toDateString();
+    const savedDay = localStorage.getItem('lifeRpgQuestDate');
+
+    if (savedDay !== today) {
+        completed = [];
+        localStorage.setItem('lifeRpgQuestDate', today);
+        localStorage.setItem('lifeRpgQuests', '[]');
+    }
+
+    function update(){
+     boxes.forEach((box,i)=>box.checked=completed.includes(i));
+     const levels=[0,300,700,1200,1800,2600,3600,4800,6200,8000];
+     let level=1;
+     for(let i=0;i<levels.length;i++){
+      if(xp>=levels[i])level=i+1;
+     }
+     const current=levels[Math.min(level-1,levels.length-1)];
+     const next=levels[level]||current+2000;
+     const percent=Math.min(100,((xp-current)/(next-current))*100);
+     document.getElementById('xp').textContent=xp;
+     document.getElementById('level').textContent='LEVEL '+level;
+     document.getElementById('bar').style.width=percent+'%';
+     document.getElementById('next').textContent=
+     Math.max(0,next-xp)+' XP needed for next level';
+     localStorage.setItem('lifeRpgXP',xp);
+     localStorage.setItem('lifeRpgQuests',JSON.stringify(completed));
+      updateStats();
+      updateSkills();
+      updateAchievements();
+    }
+
+
+    boxes.forEach((box,i)=>{
+     box.addEventListener('change',()=>{
+      if(box.checked&&!completed.includes(i)){
+       completed.push(i);xp+=Number(box.dataset.xp);
+      }else if(!box.checked&&completed.includes(i)){
+       completed=completed.filter(x=>x!==i);
+       xp-=Number(box.dataset.xp);
+      }
+      update();
+     });
+    });
+
+// WEEKLY BOSS BATTLE SYSTEM
+
+const bossBoxes = [...document.querySelectorAll('.bossQuest')];
+
+function getWeekKey() {
+  const d = new Date();
+  const day = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - day);
+  return d.getFullYear() + '-' +
+    (d.getMonth() + 1) + '-' + d.getDate();
+}
+
+const weekKey = getWeekKey();
+
+if (localStorage.getItem('bossWeek') !== weekKey) {
+  localStorage.setItem('bossWeek', weekKey);
+  localStorage.setItem('bossSessions', '[]');
+  localStorage.setItem('bossBonus', 'false');
+}
+
+let bossCompleted = JSON.parse(
+  localStorage.getItem('bossSessions') || '[]'
+);
+
+let bossBonus = localStorage.getItem('bossBonus') === 'true';
+
+function updateBossUI() {
+  bossBoxes.forEach((box, i) => {
+    box.checked = bossCompleted.includes(i);
+  });
+
+  document.getElementById('bossProgress').textContent =
+    bossCompleted.length + ' / 5 TRAINING SESSIONS';
+
+  document.getElementById('bossBar').style.width =
+    (bossCompleted.length * 20) + '%';
+
+  document.getElementById('bossReward').textContent =
+    bossCompleted.length === 5
+      ? 'BOSS DEFEATED! +150 XP'
+      : 'REWARD: +150 XP';
+}
+
+bossBoxes.forEach((box, i) => {
+  box.addEventListener('change', () => {
+    if (box.checked && !bossCompleted.includes(i)) {
+      bossCompleted.push(i);
+      xp += 20;
+    }
+
+    if (!box.checked && bossCompleted.includes(i)) {
+      bossCompleted = bossCompleted.filter(x => x !== i);
+      xp -= 20;
+    }
+
+    if (bossCompleted.length === 5 && !bossBonus) {
+      xp += 50;
+      bossBonus = true;
+    }
+
+    if (bossCompleted.length < 5 && bossBonus) {
+      xp -= 50;
+      bossBonus = false;
+    }
+
+    localStorage.setItem('bossSessions',
+      JSON.stringify(bossCompleted));
+    localStorage.setItem('bossBonus', String(bossBonus));
+
+    updateBossUI();
+    update();
+  });
+});
+
+updateBossUI();
+
+// CHARACTER ATTRIBUTE SYSTEM
+
+function updateStats() {
+  const strength = 10 + (completed.includes(0) ? 5 : 0)
+                     + bossCompleted.length * 2;
+
+  const intelligence = 10 + (completed.includes(1) ? 5 : 0);
+
+  const discipline = 10 + completed.length * 2
+                       + bossCompleted.length * 2;
+
+  document.getElementById('strValue').textContent = strength;
+  document.getElementById('intValue').textContent = intelligence;
+  document.getElementById('disValue').textContent = discipline;
+}
+
+// STRATEGIST SKILL UNLOCK SYSTEM
+
+function updateSkills() {
+  const skills = [
+    ["physicalStatus", 100],
+    ["intelligenceStatus", 150],
+    ["disciplineStatus", 200],
+    ["focusStatus", 250],
+    ["resilienceStatus", 300]
+  ];
+
+  skills.forEach(([id, requiredXP]) => {
+    const element = document.getElementById(id);
+
+    if (element) {
+      if (xp >= requiredXP) {
+        element.textContent = "UNLOCKED";
+        element.style.color = "#65df91";
+      } else {
+        element.textContent = "LOCKED";
+        element.style.color = "#9299aa";
+      }
+    }
+  });
+}
+// ACHIEVEMENT SYSTEM
+
+function updateAchievements() {
+  const achievements = [
+    ["ach1", completed.length >= 1],
+    ["ach2", bossCompleted.length >= 5],
+    ["ach3", xp >= 150],
+    ["ach4", xp >= 300],
+    ["ach5", xp >= 500]
+  ];
+
+  achievements.forEach(([id, unlocked]) => {
+    const element = document.getElementById(id);
+
+    if (element) {
+      element.textContent = unlocked ? "UNLOCKED" : "LOCKED";
+      element.style.color = unlocked ? "#65df91" : "#9299aa";
+    }
+  });
+}
+// DAILY JOURNAL SYSTEM
+
+const journal = document.getElementById('journal');
+
+journal.value = localStorage.getItem('lifeRpgJournal') || '';
+
+function saveJournal() {
+  localStorage.setItem('lifeRpgJournal', journal.value);
+
+  document.getElementById('journalStatus').textContent =
+    '✓ JOURNAL SAVED SUCCESSFULLY';
+}
+
+    update();
+</script>
+</body>
+</html>
